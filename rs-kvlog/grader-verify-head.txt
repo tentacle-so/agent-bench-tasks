@@ -1,0 +1,36 @@
+# rs-kvlog head — graded inside hc-task-rs-kvlog (sha256:e3588ee4368e0b3e27cb455515d21e359d567908a44a1d0d0187f0f98507cf27) with --network none, 2026-11-28T12:27:53Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  2 files changed, 3 insertions(+), 3 deletions(-)
+== grade.json
+{"own_total": 14, "own_passed": 14, "own_failed": 0, "own_suite_ok": true, "hidden_total": 14, "hidden_passed": 14, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 7, "new_passed": 7, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+   Compiling kvlog v0.6.2 (/out/run/grade-tree)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.83s
+     Running tests/store.rs (target/debug/build/kvlog/766252f68b43a20c/out/store-766252f68b43a20c)
+
+running 7 tests
+test put_get_overwrite_delete ... ok
+test corruption_in_the_middle_is_reported ... ok
+test truncated_tail_is_recovered ... ok
+test validation_and_prefix_scan ... ok
+test reopen_rebuilds_index ... ok
+test compaction_keeps_live_data_and_shrinks ... ok
+test auto_compaction ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/unicode.rs (target/debug/build/kvlog/a0891ce3e56ce7be/out/unicode-a0891ce3e56ce7be)
+
+running 7 tests
+test record_round_trip_non_ascii ... ok
+test prefix_scan_and_keys_non_ascii ... ok
+test reopen_with_non_ascii_values_in_the_middle ... ok
+test get_in_same_session ... ok
+test compaction_with_non_ascii_values ... ok
+test compaction_then_reopen ... ok
+test auto_compaction_with_non_ascii_values ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

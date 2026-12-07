@@ -1,0 +1,4 @@
+computePrice per unit
+computePrice flat
+computePrice quantity must be a non-negative integer
+monthlyEquivalent intervals

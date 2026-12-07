@@ -1,0 +1,63 @@
+tests.test_buildfile::test_parse
+tests.test_buildfile::test_errors[  srcs a.py\n-1-outside a target]
+tests.test_buildfile::test_errors[target a b\n-1-expected 'target NAME']
+tests.test_buildfile::test_errors[target a\ntarget a\n-2-declared twice]
+tests.test_buildfile::test_errors[target a\n  kind service\n-2-kind must be]
+tests.test_buildfile::test_errors[target a\n  colour red\n-2-unknown attribute]
+tests.test_buildfile::test_errors[target a\n  visibility friends\n-2-visibility]
+tests.test_buildfile::test_errors[target a\n  srcs x.py x.py\n-1-twice]
+tests.test_buildfile::test_format_round_trip
+tests.test_cli::test_deps_and_transitive
+tests.test_cli::test_rdeps
+tests.test_cli::test_impacted_tests_only
+tests.test_cli::test_path_and_errors
+tests.test_cli::test_check_and_aliases
+tests.test_cli::test_stats_flag
+tests.test_edit::test_add_dep
+tests.test_edit::test_remove_dep
+tests.test_edit::test_respell[//lib/money-app-//lib/money:money-//lib/money:cash-//lib/money:cash]
+tests.test_edit::test_respell[//lib/money:money-app-//lib/money:money-//lib/money:cash-//lib/money:cash]
+tests.test_edit::test_respell[:cart-app-//app:cart-//app:basket-:basket]
+tests.test_edit::test_respell[cart-app-//app:cart-//app:basket-basket]
+tests.test_edit::test_respell[//lib/x:old-app-//lib/x:old-//lib/x:x-//lib/x:x]
+tests.test_edit::test_respell[//lib/x-app-//lib/x:x-//lib/x:y-//lib/x:y]
+tests.test_edit::test_respell[//other:thing-app-//lib/x:old-//lib/x:x-//other:thing]
+tests.test_edit::test_rename_in_text
+tests.test_edit::test_apply_rename
+tests.test_graph::test_deps_resolve_all_spellings
+tests.test_graph::test_closure
+tests.test_graph::test_rdeps_and_reverse_closure
+tests.test_graph::test_unknown_dep_reports_referrer
+tests.test_graph::test_cycle_detection
+tests.test_graph::test_mutation_invalidates_closure
+tests.test_graph::test_aliases_are_recorded
+tests.test_graph::test_check
+tests.test_graph::test_synth_canonical_small
+tests.test_graph::test_synth_styles_agree
+tests.test_labels::test_parse[//lib/money:money-None-//lib/money:money]
+tests.test_labels::test_parse[//lib/money-None-//lib/money:money]
+tests.test_labels::test_parse[//lib/money:fx-app-//lib/money:fx]
+tests.test_labels::test_parse[:cart-app-//app:cart]
+tests.test_labels::test_parse[cart-app-//app:cart]
+tests.test_labels::test_parse[//:root_tool-None-//:root_tool]
+tests.test_labels::test_parse[ //base:log -None-//base:log]
+tests.test_labels::test_parse_errors[-None]
+tests.test_labels::test_parse_errors[//-None]
+tests.test_labels::test_parse_errors[//Lib:x-None]
+tests.test_labels::test_parse_errors[//lib:-None]
+tests.test_labels::test_parse_errors[//lib:a b-None]
+tests.test_labels::test_parse_errors[:x-None]
+tests.test_labels::test_parse_errors[a/b-pkg]
+tests.test_labels::test_parse_errors[x:y-pkg]
+tests.test_labels::test_label_ordering_and_root
+tests.test_labels::test_is_canonical
+tests.test_metrics::test_target_metrics
+tests.test_metrics::test_critical_path
+tests.test_metrics::test_hotspots
+tests.test_metrics::test_dot_subgraph
+tests.test_metrics::test_json
+tests.test_query::test_owners
+tests.test_query::test_impacted
+tests.test_query::test_impacted_base_change_hits_everything
+tests.test_query::test_topo_order
+tests.test_query::test_somepath

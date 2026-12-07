@@ -1,0 +1,10 @@
+{
+  "name": "logq",
+  "version": "1.4.0",
+  "description": "A small query language for structured (NDJSON) logs",
+  "type": "module",
+  "bin": { "logq": "src/cli.ts" },
+  "scripts": {
+    "test": "bun test"
+  }
+}

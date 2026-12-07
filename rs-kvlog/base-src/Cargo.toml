@@ -1,0 +1,11 @@
+[package]
+name = "kvlog"
+version = "0.6.2"
+edition = "2021"
+description = "A small append-only key-value store (single log file, in-memory index, compaction)"
+
+[dependencies]
+
+[[bin]]
+name = "kvlog"
+path = "src/bin/kvlog.rs"

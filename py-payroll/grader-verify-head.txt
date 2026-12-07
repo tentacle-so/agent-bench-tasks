@@ -1,0 +1,11 @@
+# py-payroll head — graded inside hc-task-py-payroll (sha256:4f61ceb068edf9ab9aadca787d48f998f4e45b4c4c42411fefb9741ee7912bc8) with --network none, 2026-11-28T12:30:46Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  1 file changed, 5 insertions(+), 183 deletions(-)
+== grade.json
+{"own_total": 13, "own_passed": 13, "own_failed": 0, "own_suite_ok": true, "hidden_total": 143, "hidden_passed": 143, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 130, "new_passed": 130, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+........................................................................ [ 50%]
+.......................................................................  [100%]
+---------------- generated xml file: /out/run/pytest-hidden.xml ----------------

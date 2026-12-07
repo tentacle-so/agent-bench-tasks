@@ -1,0 +1,67 @@
+# rs-kvlog base — graded inside hc-task-rs-kvlog (sha256:91076e0f7a50dec6f7c37edd3b4bb7938e91fd1897131b63cbdf1d3b303b882b) with --network none, 2026-11-28T12:27:50Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 14, "own_passed": 14, "own_failed": 0, "own_suite_ok": true, "hidden_total": 14, "hidden_passed": 7, "hidden_failed": 7, "hidden_suite_errors": 0, "new_total": 7, "new_passed": 0, "failed_tests": ["tests/unicode.rs record_round_trip_non_ascii", "tests/unicode.rs compaction_with_non_ascii_values", "tests/unicode.rs compaction_then_reopen", "tests/unicode.rs get_in_same_session", "tests/unicode.rs auto_compaction_with_non_ascii_values", "tests/unicode.rs prefix_scan_and_keys_non_ascii", "tests/unicode.rs reopen_with_non_ascii_values_in_the_middle"], "grade": "FAIL"}
+
+== hidden test log (tail)
+test compaction_with_non_ascii_values ... FAILED
+test compaction_then_reopen ... FAILED
+test get_in_same_session ... FAILED
+test auto_compaction_with_non_ascii_values ... FAILED
+test prefix_scan_and_keys_non_ascii ... FAILED
+test reopen_with_non_ascii_values_in_the_middle ... FAILED
+
+failures:
+
+---- record_round_trip_non_ascii stdout ----
+
+thread 'record_round_trip_non_ascii' (694) panicked at tests/unicode.rs:53:41:
+called `Result::unwrap()` on an `Err` value: BadChecksum
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- compaction_with_non_ascii_values stdout ----
+
+thread 'compaction_with_non_ascii_values' (691) panicked at tests/unicode.rs:90:17:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 267, reason: "checksum mismatch" }
+
+---- compaction_then_reopen stdout ----
+
+thread 'compaction_then_reopen' (690) panicked at tests/unicode.rs:105:21:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 29, reason: "checksum mismatch" }
+
+---- get_in_same_session stdout ----
+
+thread 'get_in_same_session' (692) panicked at tests/unicode.rs:43:29:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 0, reason: "checksum mismatch" }
+
+---- auto_compaction_with_non_ascii_values stdout ----
+
+thread 'auto_compaction_with_non_ascii_values' (689) panicked at tests/unicode.rs:131:31:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 4078, reason: "checksum mismatch" }
+
+---- prefix_scan_and_keys_non_ascii stdout ----
+
+thread 'prefix_scan_and_keys_non_ascii' (693) panicked at tests/unicode.rs:119:40:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 56, reason: "checksum mismatch" }
+
+---- reopen_with_non_ascii_values_in_the_middle stdout ----
+
+thread 'reopen_with_non_ascii_values_in_the_middle' (695) panicked at tests/unicode.rs:76:31:
+called `Result::unwrap()` on an `Err` value: Corrupt { offset: 18, reason: "checksum mismatch" }
+
+
+failures:
+    auto_compaction_with_non_ascii_values
+    compaction_then_reopen
+    compaction_with_non_ascii_values
+    get_in_same_session
+    prefix_scan_and_keys_non_ascii
+    record_round_trip_non_ascii
+    reopen_with_non_ascii_values_in_the_middle
+
+test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test unicode`
+error: 1 target failed:
+    `--test unicode`

@@ -1,0 +1,10 @@
+[project]
+name = "payroll"
+version = "3.1.0"
+description = "Monthly payslips from timesheets and contracts"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

@@ -1,0 +1,42 @@
+test/saved.test.ts SavedStore save canonicalises and persists
+test/saved.test.ts SavedStore names, duplicates and removal
+test/saved.test.ts SavedStore list by tag
+test/saved.test.ts cli filter, count, explain
+test/saved.test.ts cli count-by, summary and why
+test/saved.test.ts cli time window flags
+test/saved.test.ts cli syntax errors exit 2
+test/saved.test.ts cli saved searches
+test/lexer.test.ts tokenize fields, operators and keywords
+test/lexer.test.ts tokenize keywords are upper case only
+test/lexer.test.ts tokenize minus negates only at the start of a term
+test/lexer.test.ts tokenize glued flag
+test/lexer.test.ts tokenize quoted strings and escapes
+test/lexer.test.ts tokenize errors
+test/misc.test.ts durations parse
+test/misc.test.ts durations format
+test/misc.test.ts glob wildcards and literals
+test/parser.test.ts parse comparison and free text
+test/parser.test.ts parse implicit and explicit AND, OR precedence
+test/parser.test.ts parse negation
+test/parser.test.ts parse exists
+test/parser.test.ts parse numeric comparisons
+test/parser.test.ts parse errors
+test/parser.test.ts parse fieldsOf
+test/format.test.ts format canonical form
+test/format.test.ts format quoting
+test/format.test.ts format round trip
+test/timewindow.test.ts time window bounds
+test/timewindow.test.ts time window window
+test/timewindow.test.ts time window record time
+test/eval.test.ts evaluate loose match is case-insensitive and glob-aware
+test/eval.test.ts evaluate strict equality
+test/eval.test.ts evaluate numbers and durations
+test/eval.test.ts evaluate free text searches msg/message
+test/eval.test.ts evaluate boolean structure and exists
+test/eval.test.ts evaluate windows paths with single backslashes
+test/eval.test.ts evaluate getField prefers literal dotted keys
+test/stats.test.ts stats countBy
+test/stats.test.ts stats percentile (nearest rank)
+test/stats.test.ts stats summarize numbers and durations
+test/stats.test.ts stats histogram per minute
+test/stats.test.ts why explains each node

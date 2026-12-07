@@ -1,0 +1,54 @@
+# go-gatepol head — graded inside hc-task-go-gatepol (sha256:1002c163fbf313382ca1d3cbdb80f7e40053b09bee20cdee98ddfe82d97a9708) with --network none, 2026-11-28T12:28:27Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  1 file changed, 2 insertions(+), 1 deletion(-)
+== grade.json
+{"own_total": 29, "own_passed": 29, "own_failed": 0, "hidden_total": 39, "hidden_passed": 39, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 10, "new_passed": 10, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+--- PASS: TestParseLine (0.00s)
+--- PASS: TestReplaySample (0.00s)
+ok  	example.com/gatepol/cmd/gatepol	0.001s
+--- PASS: TestRingKeepsLast (0.00s)
+--- PASS: TestSummary (0.00s)
+ok  	example.com/gatepol/internal/audit	0.001s
+--- PASS: TestParseSample (0.00s)
+--- PASS: TestParseErrors (0.00s)
+--- PASS: TestParseErrorPosition (0.00s)
+--- PASS: TestEmptyAndCommentsOnly (0.00s)
+ok  	example.com/gatepol/internal/conf	0.001s
+--- PASS: TestAllowListAndDeny (0.00s)
+--- PASS: TestRateLimitPartner (0.00s)
+--- PASS: TestHeaders (0.00s)
+--- PASS: TestUnknownTenant (0.00s)
+--- PASS: TestReloadKeepsOldOnError (0.00s)
+--- PASS: TestExplain (0.00s)
+--- PASS: TestAuditCounts (0.00s)
+--- PASS: TestOtherTenantKeepsDefaultLimit (0.00s)
+--- PASS: TestOverrideStillApplies (0.00s)
+--- PASS: TestDefaultsAndAnonymousUnchanged (0.00s)
+--- PASS: TestSampleConfigAnonymousAPI (0.00s)
+--- PASS: TestTenantOrderIndependent (0.00s)
+--- PASS: TestReloadDoesNotCompound (0.00s)
+--- PASS: TestPolicyCopyIsIndependent (0.00s)
+ok  	example.com/gatepol/internal/gateway	0.003s
+--- PASS: TestParseRate (0.00s)
+--- PASS: TestDefaultsAndTenant (0.00s)
+--- PASS: TestUnlimitAndErrors (0.00s)
+--- PASS: TestAllowSingleAddress (0.00s)
+--- PASS: TestDescribe (0.00s)
+--- PASS: TestResolveDoesNotModifyDefaults (0.00s)
+--- PASS: TestResolvedTenantsAreIndependent (0.00s)
+--- PASS: TestCloneIsDeep (0.00s)
+ok  	example.com/gatepol/internal/policy	0.002s
+--- PASS: TestBurstThenReject (0.00s)
+--- PASS: TestRefill (0.00s)
+--- PASS: TestBucketsAreIndependent (0.00s)
+--- PASS: TestLimitChangeResetsBucket (0.00s)
+--- PASS: TestSweepAndReset (0.00s)
+--- PASS: TestOutOfOrderTimestamps (0.00s)
+ok  	example.com/gatepol/internal/ratelimit	0.003s
+--- PASS: TestMatch (0.00s)
+--- PASS: TestBest (0.00s)
+--- PASS: TestValidate (0.00s)
+ok  	example.com/gatepol/internal/route	0.002s

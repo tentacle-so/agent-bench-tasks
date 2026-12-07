@@ -1,0 +1,51 @@
+# go-ledgerd head — graded inside hc-task-go-ledgerd (sha256:e90fa47516eac5b21f29da499f66b939999c4477872f7f66bda17f95cd9963c0) with --network none, 2026-11-28T12:28:24Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  1 file changed, 15 insertions(+), 8 deletions(-)
+== grade.json
+{"own_total": 27, "own_passed": 27, "own_failed": 0, "hidden_total": 37, "hidden_passed": 37, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 10, "new_passed": 10, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+--- PASS: TestScaleUpAndCooldown (0.00s)
+--- PASS: TestScaleDown (0.00s)
+--- PASS: TestSteadyState (0.00s)
+--- PASS: TestBoundsCorrection (0.00s)
+--- PASS: TestResizeErrorDoesNotStartCooldown (0.00s)
+--- PASS: TestPolicyValidate (0.00s)
+--- PASS: TestDecodeValid (0.00s)
+--- PASS: TestDecodeRejects (0.00s)
+--- PASS: TestEncodeRoundTrip (0.00s)
+--- PASS: TestReaderSkipsAndNumbersLines (0.00s)
+--- PASS: TestDepositWithdraw (0.00s)
+--- PASS: TestOverdraft (0.00s)
+--- PASS: TestSequenceRules (0.00s)
+--- PASS: TestHolds (0.00s)
+--- PASS: TestClose (0.00s)
+--- PASS: TestSnapshotRoundTrip (0.00s)
+--- PASS: TestNameSortsLabels (0.00s)
+--- PASS: TestRegistry (0.00s)
+--- PASS: TestPerKeyOrderFixedSize (0.00s)
+--- PASS: TestSameKeyNeverConcurrent (0.21s)
+--- PASS: TestCloseDrainsAndRejects (0.10s)
+--- PASS: TestPanicIsRecovered (0.00s)
+--- PASS: TestTrySubmitFull (0.00s)
+--- PASS: TestResizeChangesSize (0.00s)
+--- PASS: TestWorkerForStable (0.00s)
+--- PASS: TestResizeKeepsKeyOrderWithRunningTask/1to3 (0.26s)
+--- PASS: TestResizeKeepsKeyOrderWithRunningTask/1to2 (0.25s)
+--- PASS: TestIngestAutoscaledNoGaps (0.93s)
+ok  	example.com/ledgerd/internal/autoscale	1.005s
+ok  	example.com/ledgerd/internal/event	1.008s
+ok  	example.com/ledgerd/internal/ledger	1.006s
+ok  	example.com/ledgerd/internal/metrics	1.005s
+--- PASS: TestResizeKeepsKeyOrderWithRunningTask/1to7 (0.25s)
+--- PASS: TestResizeKeepsKeyOrderWithRunningTask (0.76s)
+--- PASS: TestShrinkKeepsQueuedOrder (0.10s)
+--- PASS: TestIngestAutoscaledManyAccounts (0.31s)
+--- PASS: TestIngestFixedPool (0.08s)
+--- PASS: TestIngestDeadLetters (0.00s)
+--- PASS: TestSameKeyNeverConcurrentAcrossResizes (0.16s)
+--- PASS: TestResizeAddsParallelism (0.00s)
+--- PASS: TestExactlyOnceAcrossResizes (0.00s)
+ok  	example.com/ledgerd/internal/ingest	2.339s
+ok  	example.com/ledgerd/internal/dispatch	2.359s

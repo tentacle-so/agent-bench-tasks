@@ -1,0 +1,67 @@
+# py-payroll base — graded inside hc-task-py-payroll (sha256:7e41db23dcdd4deec2428e32cbba2d5ee1046a3c646438fa046cd5b874fc61a0) with --network none, 2026-11-28T12:30:45Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 13, "own_passed": 13, "own_failed": 0, "own_suite_ok": true, "hidden_total": 143, "hidden_passed": 93, "hidden_failed": 50, "hidden_suite_errors": 0, "new_total": 130, "new_passed": 80, "failed_tests": ["tests.test_engine_api::test_default_rules_and_kinds", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E000]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E001]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E002]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E003]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E004]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E005]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E006]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E007]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E008]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E009]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E010]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E011]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E012]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E013]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E014]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E015]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E016]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E017]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E018]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E019]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E020]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E021]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E022]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E023]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E024]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E025]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E026]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E027]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E028]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E029]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E030]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E031]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E032]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E033]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E034]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E035]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E036]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E037]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E038]", "tests.test_engine_api::test_engine_default_equals_compute_payslip[E039]", "tests.test_engine_api::test_payslip_object", "tests.test_engine_api::test_classify_hours", "tests.test_engine_api::test_custom_rule_lists[bonus_listed_last]", "tests.test_engine_api::test_custom_rule_lists[no_night]", "tests.test_engine_api::test_custom_rule_lists[no_social_security]", "tests.test_engine_api::test_custom_rule_lists[tax_listed_first]", "tests.test_engine_api::test_custom_rule_lists[union_fee]", "tests.test_engine_api::test_removed_rule_only_removes_its_lines_from_earnings", "tests.test_engine_api::test_unknown_contract_type_still_raises"], "grade": "FAIL"}
+
+== hidden test log (tail)
+rules = None
+case = {'contract': {'type': 'x'}, 'extra_holidays': [], 'timesheet': {'employee': 'E', 'period': '2027-03', 'shifts': []}}
+
+    def run(rules, case):
+>       from payroll.engine import PayrollEngine
+E       ModuleNotFoundError: No module named 'payroll.engine'
+
+tests/test_engine_api.py:19: ModuleNotFoundError
+---------------- generated xml file: /out/run/pytest-hidden.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_engine_api.py::test_default_rules_and_kinds - ImportError: ...
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E000]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E001]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E002]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E003]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E004]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E005]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E006]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E007]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E008]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E009]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E010]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E011]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E012]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E013]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E014]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E015]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E016]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E017]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E018]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E019]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E020]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E021]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E022]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E023]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E024]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E025]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E026]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E027]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E028]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E029]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E030]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E031]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E032]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E033]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E034]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E035]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E036]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E037]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E038]
+FAILED tests/test_engine_api.py::test_engine_default_equals_compute_payslip[E039]
+FAILED tests/test_engine_api.py::test_payslip_object - ModuleNotFoundError: N...
+FAILED tests/test_engine_api.py::test_classify_hours - ModuleNotFoundError: N...
+FAILED tests/test_engine_api.py::test_custom_rule_lists[bonus_listed_last] - ...
+FAILED tests/test_engine_api.py::test_custom_rule_lists[no_night] - ModuleNot...
+FAILED tests/test_engine_api.py::test_custom_rule_lists[no_social_security]
+FAILED tests/test_engine_api.py::test_custom_rule_lists[tax_listed_first] - M...
+FAILED tests/test_engine_api.py::test_custom_rule_lists[union_fee] - ModuleNo...
+FAILED tests/test_engine_api.py::test_removed_rule_only_removes_its_lines_from_earnings
+FAILED tests/test_engine_api.py::test_unknown_contract_type_still_raises - Mo...

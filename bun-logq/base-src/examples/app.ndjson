@@ -1,0 +1,6 @@
+{"ts":"2027-04-01T10:00:00Z","level":"info","service":"api gateway","msg":"request served","latency":42,"http":{"status":200,"path":"/api/v2/orders","method":"GET"}}
+{"ts":"2027-04-01T10:00:01Z","level":"info","service":"api gateway","msg":"health check","latency":1,"http":{"status":200,"path":"/health/live","method":"GET"}}
+{"ts":"2027-04-01T10:00:02Z","level":"error","service":"api gateway","msg":"upstream timeout after 30s","latency":30012,"http":{"status":504,"path":"/api/v2/orders","method":"POST"},"trace_id":"7f3a"}
+{"ts":"2027-04-01T10:00:03Z","level":"warn","service":"billing","msg":"retrying charge","latency":"1.2s","attempt":2}
+{"ts":"2027-04-01T10:00:04Z","level":"error","service":"iis-bridge","msg":"cannot open log file","path":"C:\\inetpub\\logs\\w3svc1.log"}
+{"ts":"2027-04-01T10:00:05Z","level":"info","service":"backup","msg":"copied archive","share":"\\\\fileserver\\backups","bytes":10485760}

@@ -1,0 +1,67 @@
+# py-bgraph base — graded inside hc-task-py-bgraph (sha256:28e152a0b0633587f96d72d66355cc0c200c304d4c20661804f04d052f1e8682) with --network none, 2026-11-28T12:30:21Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 63, "own_passed": 63, "own_failed": 0, "own_suite_ok": true, "hidden_total": 71, "hidden_passed": 65, "hidden_failed": 6, "hidden_suite_errors": 0, "new_total": 8, "new_passed": 2, "failed_tests": ["tests.test_perf::test_closure_large_graph[short]", "tests.test_perf::test_closure_large_graph[mixed]", "tests.test_perf::test_impacted_large_graph[short]", "tests.test_perf::test_impacted_large_graph[mixed]", "tests.test_perf::test_impacted_monorepo_size", "tests.test_perf::test_cli_impacted_on_large_workspace"], "grade": "FAIL"}
+
+== hidden test log (tail)
+            d.mkdir(parents=True)
+            (d / "BUILD").write_text(text)
+        out, err = io.StringIO(), io.StringIO()
+        with deadline(25):
+>           rc = run(["-C", str(tmp_path), "impacted", "l11/p0/p0.py", "--kind", "test"], out, err)
+
+tests/test_perf.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+bgraph/cli.py:62: in run
+    for l in impacted(g, args.files, args.kind):
+bgraph/query.py:35: in impacted
+    if t.label in own or not own.isdisjoint(g.closure(t.label)):
+bgraph/graph.py:156: in closure
+    return self._closure(self._lab(label), ())
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:171: in _closure
+    acc |= self._closure(d, stack + (lab,))
+bgraph/graph.py:160: in _closure
+    hit = self._closure_cache.get(lab)
+<string>:3: in __hash__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+signum = 14
+frame = <frame at 0xffff898277f0, file '<string>', line 3, code __hash__>
+
+    def boom(signum, frame):
+>       raise TimeoutError(f"query took longer than {seconds}s")
+E       TimeoutError: query took longer than 25s
+
+tests/test_perf.py:18: TimeoutError
+---------------- generated xml file: /out/run/pytest-hidden.xml ----------------
+=========================== short test summary info ============================
+FAILED tests/test_perf.py::test_closure_large_graph[short] - TimeoutError: qu...
+FAILED tests/test_perf.py::test_closure_large_graph[mixed] - TimeoutError: qu...
+FAILED tests/test_perf.py::test_impacted_large_graph[short] - TimeoutError: q...
+FAILED tests/test_perf.py::test_impacted_large_graph[mixed] - TimeoutError: q...
+FAILED tests/test_perf.py::test_impacted_monorepo_size - TimeoutError: query ...
+FAILED tests/test_perf.py::test_cli_impacted_on_large_workspace - TimeoutErro...

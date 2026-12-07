@@ -1,0 +1,67 @@
+# ts-billing base — graded inside hc-task-ts-billing (sha256:0bd261ad1840c7d750ff0e52811f8d4bab41050d172a066ed475d4c77e0e4fe0) with --network none, 2026-11-28T12:30:35Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 4, "own_passed": 4, "own_failed": 0, "own_suite_ok": true, "hidden_total": 30, "hidden_passed": 4, "hidden_failed": 26, "hidden_suite_errors": 0, "new_total": 26, "new_passed": 0, "failed_tests": ["tiered: graduated spans all tiers", "tiered: graduated inside the first tier and at boundaries", "tiered: graduated flat-only tiers", "tiered: volume the containing tier prices all units", "tiered: common quantity 0 and invalid quantities", "tiered: common monthly equivalent", "tiered: validation valid tiered prices", "tiered: validation tiers_mode_missing", "tiered: validation tiers_mode_missing", "tiered: validation tiers_empty", "tiered: validation tiers_empty", "tiered: validation tiers_not_ascending", "tiered: validation tiers_not_ascending", "tiered: validation tiers_not_ascending", "tiered: validation tiers_last_unbounded", "tiered: validation tiers_last_unbounded", "tiered: validation tier_amount_missing", "tiered: validation tier_amount_invalid", "tiered: validation tier_amount_invalid", "tiered: validation unit_amount_not_allowed", "tiered: validation tiers_not_allowed", "tiered: validation tiers_not_allowed", "tiered: invoices one line per tier, with discount and tax per line", "tiered: invoices proration is applied per tier line", "tiered: invoices metered volume price with usage, amount coupon allocated across lines", "tiered: invoices no usage, no lines"], "grade": "FAIL"}
+
+== hidden test log (tail)
+
+  ● tiered: invoices › proration is applied per tier line
+
+    PriceValidationError: scheme_invalid: unknown billing scheme tiered
+
+    [0m [90m 57 |[39m [36mexport[39m [36mfunction[39m validatePrice(p[33m:[39m [33mPrice[39m)[33m:[39m [36mvoid[39m {
+     [90m 58 |[39m   [36mconst[39m fail [33m=[39m (code[33m:[39m [33mPriceErrorCode[39m[33m,[39m msg[33m:[39m string)[33m:[39m never [33m=>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mPriceValidationError[39m(code[33m,[39m msg)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }[33m;[39m
+     [90m 61 |[39m   [36mif[39m ([33m![39mp[33m.[39mid [33m||[39m [33m![39mp[33m.[39mproductId) fail([32m"id_missing"[39m[33m,[39m [32m"price needs id and productId"[39m)[33m;[39m
+     [90m 62 |[39m   [36mif[39m ([33m![39misCurrency(p[33m.[39mcurrency)) fail([32m"currency_invalid"[39m[33m,[39m [32m`unsupported currency ${p.currency}`[39m)[33m;[39m[0m
+
+      at fail (src/catalog.ts:59:11)
+      at validatePrice (src/catalog.ts:63:55)
+      at Catalog.addPrice (src/catalog.ts:85:5)
+      at cat (test/pricing.test.ts:154:29)
+      at Object.<anonymous> (test/pricing.test.ts:176:16)
+
+  ● tiered: invoices › metered volume price with usage, amount coupon allocated across lines
+
+    PriceValidationError: scheme_invalid: unknown billing scheme tiered
+
+    [0m [90m 57 |[39m [36mexport[39m [36mfunction[39m validatePrice(p[33m:[39m [33mPrice[39m)[33m:[39m [36mvoid[39m {
+     [90m 58 |[39m   [36mconst[39m fail [33m=[39m (code[33m:[39m [33mPriceErrorCode[39m[33m,[39m msg[33m:[39m string)[33m:[39m never [33m=>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mPriceValidationError[39m(code[33m,[39m msg)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }[33m;[39m
+     [90m 61 |[39m   [36mif[39m ([33m![39mp[33m.[39mid [33m||[39m [33m![39mp[33m.[39mproductId) fail([32m"id_missing"[39m[33m,[39m [32m"price needs id and productId"[39m)[33m;[39m
+     [90m 62 |[39m   [36mif[39m ([33m![39misCurrency(p[33m.[39mcurrency)) fail([32m"currency_invalid"[39m[33m,[39m [32m`unsupported currency ${p.currency}`[39m)[33m;[39m[0m
+
+      at fail (src/catalog.ts:59:11)
+      at validatePrice (src/catalog.ts:63:55)
+      at Catalog.addPrice (src/catalog.ts:85:5)
+      at cat (test/pricing.test.ts:154:29)
+      at Object.<anonymous> (test/pricing.test.ts:192:16)
+
+  ● tiered: invoices › no usage, no lines
+
+    PriceValidationError: scheme_invalid: unknown billing scheme tiered
+
+    [0m [90m 57 |[39m [36mexport[39m [36mfunction[39m validatePrice(p[33m:[39m [33mPrice[39m)[33m:[39m [36mvoid[39m {
+     [90m 58 |[39m   [36mconst[39m fail [33m=[39m (code[33m:[39m [33mPriceErrorCode[39m[33m,[39m msg[33m:[39m string)[33m:[39m never [33m=>[39m {
+    [31m[1m>[22m[39m[90m 59 |[39m     [36mthrow[39m [36mnew[39m [33mPriceValidationError[39m(code[33m,[39m msg)[33m;[39m
+     [90m    |[39m           [31m[1m^[22m[39m
+     [90m 60 |[39m   }[33m;[39m
+     [90m 61 |[39m   [36mif[39m ([33m![39mp[33m.[39mid [33m||[39m [33m![39mp[33m.[39mproductId) fail([32m"id_missing"[39m[33m,[39m [32m"price needs id and productId"[39m)[33m;[39m
+     [90m 62 |[39m   [36mif[39m ([33m![39misCurrency(p[33m.[39mcurrency)) fail([32m"currency_invalid"[39m[33m,[39m [32m`unsupported currency ${p.currency}`[39m)[33m;[39m[0m
+
+      at fail (src/catalog.ts:59:11)
+      at validatePrice (src/catalog.ts:63:55)
+      at Catalog.addPrice (src/catalog.ts:85:5)
+      at cat (test/pricing.test.ts:154:29)
+      at Object.<anonymous> (test/pricing.test.ts:215:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       26 failed, 4 passed, 30 total
+Snapshots:   0 total
+Time:        0.824 s, estimated 1 s
+Test results written to: ../jest-hidden.json

@@ -1,0 +1,13 @@
+tests.test_exports::test_read_timesheets
+tests.test_exports::test_bank_file
+tests.test_exports::test_journal_balances
+tests.test_exports::test_year_statement
+tests.test_helpers::test_money
+tests.test_helpers::test_shift_interval_and_night
+tests.test_helpers::test_iso_week
+tests.test_helpers::test_calendar
+tests.test_payslip::test_simple_week_hourly
+tests.test_payslip::test_salaried_with_night_sunday_holiday
+tests.test_payslip::test_warnings
+tests.test_payslip::test_errors
+tests.test_payslip::test_extra_holiday_and_render

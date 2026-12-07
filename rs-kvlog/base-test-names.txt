@@ -1,0 +1,14 @@
+src/lib.rs crc::tests::incremental_equals_one_shot
+src/lib.rs crc::tests::known_vectors
+src/lib.rs reader::tests::scan_with_truncated_tail
+src/lib.rs record::tests::decode_ignores_trailing_bytes
+src/lib.rs record::tests::round_trip
+src/lib.rs record::tests::truncated_and_corrupt
+tests/store.rs put_get_overwrite_delete
+tests/store.rs truncated_tail_is_recovered
+tests/store.rs validation_and_prefix_scan
+tests/store.rs corruption_in_the_middle_is_reported
+tests/store.rs reopen_rebuilds_index
+tests/store.rs compaction_keeps_live_data_and_shrinks
+tests/store.rs auto_compaction
+doc:kvlog src/lib.rs - (line 3) - compile

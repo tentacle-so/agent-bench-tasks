@@ -1,0 +1,59 @@
+# go-ledgerd base — graded inside hc-task-go-ledgerd (sha256:f927f7b0c580a79fb5733f35ec43e2b10d35b89eeb1133412695d50e8e559303) with --network none, 2026-11-28T12:28:19Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 27, "own_passed": 27, "own_failed": 0, "hidden_total": 37, "hidden_passed": 29, "hidden_failed": 8, "hidden_suite_errors": 0, "new_total": 10, "new_passed": 2, "failed_tests": ["TestIngestAutoscaledNoGaps", "TestIngestAutoscaledManyAccounts", "TestResizeKeepsKeyOrderWithRunningTask/1to3", "TestResizeKeepsKeyOrderWithRunningTask/1to2", "TestResizeKeepsKeyOrderWithRunningTask/1to7", "TestResizeKeepsKeyOrderWithRunningTask", "TestShrinkKeepsQueuedOrder", "TestSameKeyNeverConcurrentAcrossResizes"], "grade": "FAIL"}
+
+== hidden test log (tail)
+--- PASS: TestScaleUpAndCooldown (0.00s)
+--- PASS: TestScaleDown (0.00s)
+--- PASS: TestSteadyState (0.00s)
+--- PASS: TestBoundsCorrection (0.00s)
+--- PASS: TestResizeErrorDoesNotStartCooldown (0.00s)
+--- PASS: TestPolicyValidate (0.00s)
+--- PASS: TestDecodeValid (0.00s)
+--- PASS: TestDecodeRejects (0.00s)
+--- PASS: TestEncodeRoundTrip (0.00s)
+--- PASS: TestReaderSkipsAndNumbersLines (0.00s)
+--- PASS: TestDepositWithdraw (0.00s)
+--- PASS: TestOverdraft (0.00s)
+--- PASS: TestSequenceRules (0.00s)
+--- PASS: TestHolds (0.00s)
+--- PASS: TestClose (0.00s)
+--- PASS: TestNameSortsLabels (0.00s)
+--- PASS: TestRegistry (0.00s)
+--- PASS: TestSnapshotRoundTrip (0.00s)
+--- PASS: TestPerKeyOrderFixedSize (0.00s)
+    autoscale_e2e_test.go:76: 1520 seq_gap dead letters on an ordered stream (first: {Line:53 Raw:{"account":"acc-0027","seq":3,"kind":"deposit","amount":5918,"at":"2027-02-01T09:00:22Z"} Reason:seq_gap Err:sequence gap: account acc-0027 want seq 1, got 3}; 13 resizes)
+--- FAIL: TestIngestAutoscaledNoGaps (0.20s)
+--- PASS: TestSameKeyNeverConcurrent (0.31s)
+    autoscale_e2e_test.go:81: 34 seq_gap dead letters on an ordered stream (first: {Line:899 Raw:{"account":"acc-0003","seq":4,"kind":"deposit","amount":2570,"at":"2027-02-01T09:11:38Z"} Reason:seq_gap Err:sequence gap: account acc-0003 want seq 3, got 4}; 7 resizes)
+--- FAIL: TestIngestAutoscaledManyAccounts (0.21s)
+--- PASS: TestCloseDrainsAndRejects (0.10s)
+--- PASS: TestPanicIsRecovered (0.00s)
+--- PASS: TestTrySubmitFull (0.00s)
+--- PASS: TestResizeChangesSize (0.00s)
+--- PASS: TestWorkerForStable (0.00s)
+    resize_test.go:52: second task of the key ran while the first was still running
+--- FAIL: TestResizeKeepsKeyOrderWithRunningTask/1to3 (0.02s)
+    resize_test.go:52: second task of the key ran while the first was still running
+--- FAIL: TestResizeKeepsKeyOrderWithRunningTask/1to2 (0.02s)
+--- PASS: TestIngestFixedPool (0.06s)
+--- PASS: TestIngestDeadLetters (0.00s)
+FAIL
+FAIL	example.com/ledgerd/internal/ingest	0.480s
+    resize_test.go:52: second task of the key ran while the first was still running
+--- FAIL: TestResizeKeepsKeyOrderWithRunningTask/1to7 (0.02s)
+--- FAIL: TestResizeKeepsKeyOrderWithRunningTask (0.07s)
+    resize_test.go:129: key k06: position 0 ran task 10 (order [10 11 12 13 14 15 16 17 18 19 0 1 2 3 4 5 6 7 8 9])
+--- FAIL: TestShrinkKeepsQueuedOrder (0.11s)
+    resize_test.go:170: 183 overlapping executions of the same key
+--- FAIL: TestSameKeyNeverConcurrentAcrossResizes (0.11s)
+--- PASS: TestResizeAddsParallelism (0.00s)
+--- PASS: TestExactlyOnceAcrossResizes (0.00s)
+FAIL
+FAIL	example.com/ledgerd/internal/dispatch	0.707s
+ok  	example.com/ledgerd/internal/autoscale	1.005s
+ok  	example.com/ledgerd/internal/ledger	1.006s
+ok  	example.com/ledgerd/internal/event	1.008s
+ok  	example.com/ledgerd/internal/metrics	1.006s

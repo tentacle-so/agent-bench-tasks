@@ -1,0 +1,63 @@
+# go-gatepol base — graded inside hc-task-go-gatepol (sha256:2f6510d6056c4e4346ab26db1dae03ce78c0f2b11ac9c8088b823bf72d7021d0) with --network none, 2026-11-28T12:28:26Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 29, "own_passed": 29, "own_failed": 0, "hidden_total": 39, "hidden_passed": 31, "hidden_failed": 8, "hidden_suite_errors": 0, "new_total": 10, "new_passed": 2, "failed_tests": ["TestOtherTenantKeepsDefaultLimit", "TestDefaultsAndAnonymousUnchanged", "TestSampleConfigAnonymousAPI", "TestTenantOrderIndependent", "TestReloadDoesNotCompound", "TestResolveDoesNotModifyDefaults", "TestResolvedTenantsAreIndependent", "TestCloneIsDeep"], "grade": "FAIL"}
+
+== hidden test log (tail)
+--- PASS: TestParseSample (0.00s)
+--- PASS: TestParseErrors (0.00s)
+--- PASS: TestParseErrorPosition (0.00s)
+--- PASS: TestEmptyAndCommentsOnly (0.00s)
+ok  	example.com/gatepol/internal/conf	0.001s
+--- PASS: TestParseLine (0.00s)
+--- PASS: TestRingKeepsLast (0.00s)
+--- PASS: TestSummary (0.00s)
+ok  	example.com/gatepol/internal/audit	0.002s
+--- PASS: TestReplaySample (0.00s)
+ok  	example.com/gatepol/cmd/gatepol	0.003s
+--- PASS: TestAllowListAndDeny (0.00s)
+--- PASS: TestRateLimitPartner (0.00s)
+--- PASS: TestHeaders (0.00s)
+--- PASS: TestUnknownTenant (0.00s)
+--- PASS: TestReloadKeepsOldOnError (0.00s)
+--- PASS: TestExplain (0.00s)
+--- PASS: TestAuditCounts (0.00s)
+    override_test.go:50: beta got 7 requests through on /export, want 12 (default 10/min burst 2); 429 reason: rate limit 5/min burst 2 exceeded on /export (retry in 12s)
+--- FAIL: TestOtherTenantKeepsDefaultLimit (0.00s)
+--- PASS: TestOverrideStillApplies (0.00s)
+    override_test.go:68: defaults /export after load: /export 5/min burst 2
+--- FAIL: TestDefaultsAndAnonymousUnchanged (0.00s)
+    override_test.go:80: anonymous /api/** must be the default 600/min burst 50, got /api/** 120/min burst 50
+--- FAIL: TestSampleConfigAnonymousAPI (0.00s)
+    override_test.go:114: order [acme beta gamma delta]: tenant acme
+--- FAIL: TestTenantOrderIndependent (0.00s)
+    override_test.go:136: beta after reloads: 4 through (rate limit 3/min burst 1 exceeded on /export (retry in 20s))
+--- FAIL: TestReloadDoesNotCompound (0.00s)
+--- PASS: TestPolicyCopyIsIndependent (0.00s)
+FAIL
+FAIL	example.com/gatepol/internal/gateway	0.004s
+--- PASS: TestParseRate (0.00s)
+--- PASS: TestDefaultsAndTenant (0.00s)
+--- PASS: TestUnlimitAndErrors (0.00s)
+--- PASS: TestAllowSingleAddress (0.00s)
+--- PASS: TestDescribe (0.00s)
+    resolve_test.go:30: resolving acme changed the defaults:
+--- FAIL: TestResolveDoesNotModifyDefaults (0.00s)
+    resolve_test.go:47: acme /export: got /export 30/min burst 2, want 5 burst 2
+--- FAIL: TestResolvedTenantsAreIndependent (0.00s)
+    resolve_test.go:61: resolving on a clone changed the original: /export 5/min burst 2
+--- FAIL: TestCloneIsDeep (0.00s)
+FAIL
+FAIL	example.com/gatepol/internal/policy	0.003s
+--- PASS: TestBurstThenReject (0.00s)
+--- PASS: TestRefill (0.00s)
+--- PASS: TestBucketsAreIndependent (0.00s)
+--- PASS: TestLimitChangeResetsBucket (0.00s)
+--- PASS: TestSweepAndReset (0.00s)
+--- PASS: TestOutOfOrderTimestamps (0.00s)
+ok  	example.com/gatepol/internal/ratelimit	0.003s
+--- PASS: TestMatch (0.00s)
+--- PASS: TestBest (0.00s)
+--- PASS: TestValidate (0.00s)
+ok  	example.com/gatepol/internal/route	0.002s

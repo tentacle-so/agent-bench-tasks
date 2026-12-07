@@ -1,0 +1,10 @@
+# py-bgraph head — graded inside hc-task-py-bgraph (sha256:b392fbb8549284531f4cea4c9b7d793f938b535e6c8e0ca0c8856ede44edbe96) with --network none, 2026-11-28T12:30:23Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  1 file changed, 4 insertions(+), 2 deletions(-)
+== grade.json
+{"own_total": 63, "own_passed": 63, "own_failed": 0, "own_suite_ok": true, "hidden_total": 71, "hidden_passed": 71, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 8, "new_passed": 8, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+.......................................................................  [100%]
+---------------- generated xml file: /out/run/pytest-hidden.xml ----------------

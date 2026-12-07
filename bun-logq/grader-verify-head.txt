@@ -1,0 +1,68 @@
+# bun-logq head — graded inside hc-task-bun-logq (sha256:122f0c1ff8940a456bea08a374a12bae0e981cade78c0a5d56929ace46b56948) with --network none, 2026-11-28T12:30:27Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  2 files changed, 4 insertions(+), 2 deletions(-)
+== grade.json
+{"own_total": 42, "own_passed": 42, "own_failed": 0, "own_suite_ok": true, "hidden_total": 53, "hidden_passed": 53, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 11, "new_passed": 11, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+(pass) tokenize > quoted strings and escapes [0.14ms]
+(pass) tokenize > errors [0.07ms]
+
+test/misc.test.ts:
+(pass) durations > parse [0.07ms]
+(pass) durations > format [0.03ms]
+(pass) glob > wildcards and literals [0.09ms]
+
+test/parser.test.ts:
+(pass) parse > comparison and free text [0.07ms]
+(pass) parse > implicit and explicit AND, OR precedence [0.15ms]
+(pass) parse > negation [0.08ms]
+(pass) parse > exists [0.05ms]
+(pass) parse > numeric comparisons [0.03ms]
+(pass) parse > errors [0.13ms]
+(pass) parse > fieldsOf [0.09ms]
+
+test/format.test.ts:
+(pass) format > canonical form [0.07ms]
+(pass) format > quoting [0.05ms]
+(pass) format > round trip [0.16ms]
+
+test/timewindow.test.ts:
+(pass) time window > bounds [2.87ms]
+(pass) time window > window [0.12ms]
+(pass) time window > record time [0.04ms]
+
+test/eval.test.ts:
+(pass) evaluate > loose match is case-insensitive and glob-aware [0.15ms]
+(pass) evaluate > strict equality [0.09ms]
+(pass) evaluate > numbers and durations [0.13ms]
+(pass) evaluate > free text searches msg/message [0.11ms]
+(pass) evaluate > boolean structure and exists [0.11ms]
+(pass) evaluate > windows paths with single backslashes [0.04ms]
+(pass) evaluate > getField prefers literal dotted keys [0.02ms]
+
+test/escapes.test.ts:
+(pass) backslashes inside quoted strings > value ending with an escaped backslash [0.07ms]
+(pass) backslashes inside quoted strings > strings made of escapes [0.05ms]
+(pass) backslashes inside quoted strings > two strings after each other [0.03ms]
+(pass) backslashes inside quoted strings > single backslashes are still literal [0.03ms]
+(pass) backslashes inside quoted strings > a quote preceded by one backslash is still escaped [0.06ms]
+(pass) format round trip > tricky values (comparison and free text) [0.23ms]
+(pass) format round trip > random values [1.80ms]
+(pass) format round trip > format output of plain values is unchanged [0.05ms]
+(pass) saved searches with backslashes > UNC path still matches after save and reload [0.34ms]
+(pass) saved searches with backslashes > folder path ending with a backslash can be saved and run [0.28ms]
+(pass) saved searches with backslashes > explain output parses back to the same query [0.09ms]
+
+test/stats.test.ts:
+(pass) stats > countBy [0.05ms]
+(pass) stats > percentile (nearest rank) [0.02ms]
+(pass) stats > summarize numbers and durations [0.05ms]
+(pass) stats > histogram per minute [0.12ms]
+(pass) why > explains each node [0.08ms]
+
+ 53 pass
+ 0 fail
+ 830 expect() calls
+Ran 53 tests across 9 files. [27.00ms]

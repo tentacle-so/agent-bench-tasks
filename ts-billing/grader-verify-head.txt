@@ -1,0 +1,15 @@
+# ts-billing head — graded inside hc-task-ts-billing (sha256:e60256cda77100a0f81f64c357edef7e6c7a96fb75b5243fd20df8efb30d05af) with --network none, 2026-11-28T12:30:43Z
+# mode=head: pristine repo + reference.patch (expected PASS)
+
+== applied reference.patch:  3 files changed, 85 insertions(+), 6 deletions(-)
+== grade.json
+{"own_total": 4, "own_passed": 4, "own_failed": 0, "own_suite_ok": true, "hidden_total": 30, "hidden_passed": 30, "hidden_failed": 0, "hidden_suite_errors": 0, "new_total": 26, "new_passed": 26, "failed_tests": [], "grade": "PASS"}
+
+== hidden test log (tail)
+PASS test/pricing.test.ts
+
+Test Suites: 1 passed, 1 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        0.815 s, estimated 1 s
+Test results written to: ../jest-hidden.json

@@ -1,0 +1,11 @@
+export * from "./ast.ts";
+export { QuerySyntaxError } from "./errors.ts";
+export { tokenize, unescapeString, type Token, type Op } from "./lexer.ts";
+export { parse } from "./parser.ts";
+export { format, formatValue } from "./format.ts";
+export { evaluate, compile, getField, type LogRecord } from "./eval.ts";
+export { parseDuration, parseNumeric, formatDuration } from "./duration.ts";
+export { globMatch, globToRegExp } from "./glob.ts";
+export { SavedStore, SavedSearchError, type SavedSearch } from "./saved.ts";
+export { countBy, summarize, histogram, percentile, formatSummary, type NumericSummary } from "./stats.ts";
+export { why, renderWhy, type WhyLine } from "./why.ts";

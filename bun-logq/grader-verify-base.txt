@@ -1,0 +1,67 @@
+# bun-logq base — graded inside hc-task-bun-logq (sha256:6f98bd273bab5e6ade582298e0d10c638d5079425e2dd3624324b617c424e3ed) with --network none, 2026-11-28T12:30:25Z
+# mode=base: pristine repo (expected FAIL)
+
+== grade.json
+{"own_total": 42, "own_passed": 42, "own_failed": 0, "own_suite_ok": true, "hidden_total": 53, "hidden_passed": 45, "hidden_failed": 8, "hidden_suite_errors": 0, "new_total": 11, "new_passed": 3, "failed_tests": ["test/escapes.test.ts backslashes inside quoted strings value ending with an escaped backslash", "test/escapes.test.ts backslashes inside quoted strings strings made of escapes", "test/escapes.test.ts backslashes inside quoted strings two strings after each other", "test/escapes.test.ts format round trip tricky values (comparison and free text)", "test/escapes.test.ts format round trip random values", "test/escapes.test.ts saved searches with backslashes UNC path still matches after save and reload", "test/escapes.test.ts saved searches with backslashes folder path ending with a backslash can be saved and run", "test/escapes.test.ts saved searches with backslashes explain output parses back to the same query"], "grade": "FAIL"}
+
+== hidden test log (tail)
+-     "raw": "\\fileserver\logs",
++     "raw": "\fileserver\logs",
+    },
+  }
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/out/run/grade-tree/test/escapes.test.ts:115:22)
+(fail) saved searches with backslashes > UNC path still matches after save and reload [0.62ms]
+119 |   test("folder path ending with a backslash can be saved and run", async () => {
+120 |     const env = { LOGQ_SAVED: tmpFile() };
+121 |     const out: string[] = [];
+122 |     const err: string[] = [];
+123 |     const io: Io = { stdin: async () => JSON.stringify(unc) + "\n" + JSON.stringify({ path: "C:\\Other\\" }), out: (s) => out.push(s), err: (s) => err.push(s), env };
+124 |     expect(await main(["saved", "add", "logsdir", R`path:"C:\\Logs\\"`], io)).toBe(0);
+                                                                                    ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 2
+
+      at <anonymous> (/out/run/grade-tree/test/escapes.test.ts:124:79)
+(fail) saved searches with backslashes > folder path ending with a backslash can be saved and run [0.39ms]
+130 | 
+131 |   test("explain output parses back to the same query", async () => {
+132 |     const out: string[] = [];
+133 |     const io: Io = { stdin: async () => "", out: (s) => out.push(s), err: () => {}, env: {} };
+134 |     const q = R`share:"\\\\fileserver\\logs" OR path:"C:\\Logs\\"`;
+135 |     expect(await main(["--explain", q], io)).toBe(0);
+                                                   ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 2
+
+      at <anonymous> (/out/run/grade-tree/test/escapes.test.ts:135:46)
+(fail) saved searches with backslashes > explain output parses back to the same query [0.37ms]
+
+test/stats.test.ts:
+(pass) stats > countBy [0.04ms]
+(pass) stats > percentile (nearest rank) [0.02ms]
+(pass) stats > summarize numbers and durations [0.07ms]
+(pass) stats > histogram per minute [0.13ms]
+(pass) why > explains each node [0.08ms]
+
+8 tests failed:
+(fail) backslashes inside quoted strings > value ending with an escaped backslash [0.36ms]
+(fail) backslashes inside quoted strings > strings made of escapes [0.17ms]
+(fail) backslashes inside quoted strings > two strings after each other [0.18ms]
+(fail) format round trip > tricky values (comparison and free text) [0.26ms]
+(fail) format round trip > random values [0.33ms]
+(fail) saved searches with backslashes > UNC path still matches after save and reload [0.62ms]
+(fail) saved searches with backslashes > folder path ending with a backslash can be saved and run [0.39ms]
+(fail) saved searches with backslashes > explain output parses back to the same query [0.37ms]
+
+ 45 pass
+ 8 fail
+ 187 expect() calls
+Ran 53 tests across 9 files. [25.00ms]
